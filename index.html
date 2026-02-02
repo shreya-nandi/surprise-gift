@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+
+<style>
+body {
+    background: linear-gradient(to right, #ffafbd, #ffc3a0);
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+    margin: 0;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    max-width: 500px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 15px;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background-color: #ccc;
+}
+
+#message {
+    display: none;
+    margin-top: 20px;
+    color: #ff4d6d;
+    font-size: 18px;
+    white-space: pre-line;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    width: 20px;
+    height: 20px;
+    background: #ff4d6d;
+    transform: rotate(45deg);
+    animation: float 6s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: #ff4d6d;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    left: -10px;
+    top: 0;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-800px) rotate(45deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Chikuu 💖</h1>
+        <h2>Will you be my Valentine?</h2>
+
+        <button id="yesBtn" onclick="showLove()">Yes 💘</button>
+        <button id="noBtn" onclick="moveNo()">No 🙈</button>
+
+        <div id="message">
+<strong>My dearest Chikuu,</strong>
+
+No matter where life takes us, I hope you always remember this —
+you are deeply loved, endlessly appreciated, and incredibly special to me.
+Thank you for being you, and for choosing me every day, staying by my side through ups and downs.
+
+<strong>Forever yours,</strong>
+Shru (Shreya) 💕
+        </div>
+    </div>
+</div>
+
+<!-- Your Chosen Song -->
+<audio id="bgMusic" loop>
+    <source src="athousandyears.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showLove() {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("bgMusic").play();
+    createHearts();
+}
+
+function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random() * window.innerHeight + "px";
+    noBtn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
